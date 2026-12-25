@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Smart Anti-Ice · Демонстрация</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">❄</span> Smart Anti-Ice</a>
+      <span class="connection"><i></i><span id="connection">Симуляция ESP32</span></span>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Управление обогревом кровли</p>
+        <h1>Водосток<br>без наледи<span>.</span></h1>
+        <p class="lead">Проследи, как контроллер обнаруживает талую воду, греет две зоны и реагирует на отключение датчика.</p>
+        <a class="primary" href="#scenarios">Проверить сценарии <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/roof-gutter-ice.jpg" alt="Сосулька на конце водосточной трубы и наледь на краю крыши">
+        <figcaption>Наледь на водостоке</figcaption>
+      </figure>
+    </section>
+
+    <section class="metrics" aria-label="Показания">
+      <div><span>Воздух</span><strong id="air">−2,5 °C</strong></div>
+      <div><span>Влажность воздуха</span><strong id="humidity">82 %</strong></div>
+      <div><span>Осадки</span><strong id="precipitation">Нет</strong></div>
+      <div><span>Энергия · оценка</span><strong id="energy" title="Оценка по времени работы и мощности 80 + 60 Вт">0,000 кВт⋅ч</strong></div>
+    </section>
+
+    <section class="workbench" aria-label="Панель управления">
+      <div class="controls panel" id="scenarios">
+        <h2>Сценарии</h2>
+        <p class="hint">Меняй входные сигналы виртуального стенда.</p>
+        <div class="scenario-list">
+          <button type="button" data-scene="wet">Талая вода <span aria-hidden="true">↗</span></button>
+          <button type="button" data-scene="dry">Вода ушла <span aria-hidden="true">↗</span></button>
+          <button type="button" data-scene="sensor">Обрыв датчика трубы <span aria-hidden="true">↗</span></button>
+          <button type="button" data-scene="hot">Перегрев желоба <span aria-hidden="true">↗</span></button>
+          <button type="button" data-scene="current">Ток после команды OFF <span aria-hidden="true">↗</span></button>
+          <button type="button" data-scene="offline">Потеря связи с Raspberry Pi <span aria-hidden="true">↗</span></button>
+          <button type="button" data-scene="restore">Восстановить датчики и связь <span aria-hidden="true">↗</span></button>
+          <button type="button" data-scene="ack">Сбросить аварию <span aria-hidden="true">↗</span></button>
+        </div>
+        <details>
+          <summary>Настройки автоматики</summary>
+          <form id="settings">
+            <label>Порог включения, °C <input id="start" type="number" value="3" min="-10" max="10" step="0.5" required></label>
+            <label>Порог выключения, °C <input id="stop" type="number" value="4" min="-9" max="12" step="0.5" required></label>
+            <label>Догрев, с <input id="drying" type="number" value="15" min="1" max="120" required></label>
+            <button type="submit">Применить</button>
+            <output id="settings-result" aria-live="polite"></output>
+          </form>
+        </details>
+      </div>
+
+      <div class="monitor">
+        <div class="section-title"><h2>Зоны обогрева</h2><span id="data-status">Обновление в реальном времени</span></div>
+        <div id="zones" class="zones"></div>
+        <section class="panel journal">
+          <div class="section-title"><h2>Журнал событий</h2><button id="export" type="button">Скачать CSV</button></div>
+          <p id="notification" class="notice" role="status" hidden></p>
+          <ol id="events" aria-live="polite"></ol>
+        </section>
+      </div>
+    </section>
+    <footer><span>Smart Anti-Ice · Портфолио</span><span>Управление нагрузкой воспроизводится в симуляции.</span></footer>
+  </main>
+  <template id="zone-card">
+    <article class="panel zone">
+      <div class="zone-heading"><span class="zone-index"></span><span class="state"></span></div>
+      <h3></h3>
+      <p class="zone-reason"></p>
+      <dl>
+        <div><dt>Поверхность</dt><dd class="surface"></dd></div>
+        <div><dt>Кабель</dt><dd class="cable"></dd></div>
+        <div><dt>Вода</dt><dd class="water"></dd></div>
+        <div><dt>Команда</dt><dd class="command"></dd></div>
+        <div><dt>Ток · модель</dt><dd class="current"></dd></div>
+      </dl>
+      <div class="zone-actions">
+        <button type="button" data-mode="0">Авто</button>
+        <button type="button" data-mode="2">Вкл. на 15 с</button>
+        <button type="button" data-mode="1">Выкл.</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
