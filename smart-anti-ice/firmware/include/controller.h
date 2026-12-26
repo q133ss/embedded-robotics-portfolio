@@ -15,6 +15,7 @@ struct Config {
     int16_t stop_centi_c = 400;
     int16_t max_cable_centi_c = 4500;
     uint32_t dry_ms = 15000;
+    uint32_t timed_ms = 15000;
 };
 
 struct Reading {
@@ -70,7 +71,7 @@ public:
             return stop(State::blocked);
         }
         if (mode_ == Mode::timed) {
-            if (now - manual_started_ < 15000) return {State::manual_on, true};
+            if (now - manual_started_ < config.timed_ms) return {State::manual_on, true};
             mode_ = Mode::automatic;
         }
 

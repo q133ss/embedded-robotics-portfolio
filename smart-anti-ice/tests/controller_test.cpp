@@ -89,5 +89,19 @@ int main() {
     step(18200);
     assert(!outputs[0].on);
 
+    // The timed manual run duration comes from Config::timed_ms, not a literal.
+    readings[0].surface_centi_c = 350;
+    step(18300);
+    assert(outputs[0].state == State::watching && !outputs[0].on);
+    Config short_timed = config;
+    short_timed.timed_ms = 5000;
+    control.request(0, Mode::timed, 18500);
+    control.step(18500, readings, short_timed, false, outputs);
+    assert(outputs[0].state == State::manual_on && outputs[0].on);
+    control.step(23499, readings, short_timed, false, outputs);
+    assert(outputs[0].state == State::manual_on && outputs[0].on);
+    control.step(23500, readings, short_timed, false, outputs);
+    assert(outputs[0].state == State::watching && !outputs[0].on);
+
     std::cout << "Controller scenarios passed\n";
 }
