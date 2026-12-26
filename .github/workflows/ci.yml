@@ -38,6 +38,9 @@ jobs:
     name: ROS 2 Jazzy build
     runs-on: ubuntu-24.04
     container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
@@ -73,17 +76,25 @@ jobs:
 
   wasm:
     name: WebAssembly matches controller.h
-    runs-on: ubuntu-latest
+    # Pin the OS and the compiler: the byte-for-byte drift check assumes the
+    # same Clang version as the one used to build the committed artifact
+    # (Ubuntu 24.04, clang-18 / lld-18).
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Clang and LLD
+      - name: Install Clang 18 and LLD 18
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld
+          sudo apt-get install -y clang-18 lld-18
 
-      - name: Rebuild controller.wasm
-        run: sh smart-anti-ice/demo/build-wasm.sh
+      - name: Rebuild controller.wasm with pinned toolchain
+        run: |
+          mkdir -p /tmp/wasm-toolchain
+          ln -sf /usr/bin/clang++-18 /tmp/wasm-toolchain/clang++
+          ln -sf /usr/bin/wasm-ld-18 /tmp/wasm-toolchain/wasm-ld
+          PATH="/tmp/wasm-toolchain:$PATH" sh smart-anti-ice/demo/build-wasm.sh
+          clang++ --version | head -1
 
       - name: Check that the committed artifact is up to date
         run: |

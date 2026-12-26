@@ -122,7 +122,7 @@ python3 -m unittest discover -s ros2/smart_anti_ice_bridge/test -p "test_*.py"
 sh demo/build-wasm.sh
 ```
 
-Всё это выполняет `.github/workflows/ci.yml`: хостовые тесты, сборку обоих окружений PlatformIO и проверку, что закоммиченный `controller.wasm` совпадает с результатом пересборки.
+Всё это выполняет `.github/workflows/ci.yml`: хостовые тесты, сборку обоих окружений PlatformIO и проверку, что закоммиченный `controller.wasm` совпадает с результатом пересборки (джоб `wasm` закреплён на Ubuntu 24.04 с `clang-18`/`lld-18`, чтобы сравнение байт в байт не зависело от версии компилятора на раннере).
 
 ## Ограничения
 
