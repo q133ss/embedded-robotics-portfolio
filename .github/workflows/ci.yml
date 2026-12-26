@@ -6,11 +6,13 @@ on:
     paths:
       - 'smart-anti-ice/**'
       - 'smart-conveyor/**'
+      - 'autonomous-mobile-robot/**'
       - '.github/workflows/ci.yml'
   pull_request:
     paths:
       - 'smart-anti-ice/**'
       - 'smart-conveyor/**'
+      - 'autonomous-mobile-robot/**'
       - '.github/workflows/ci.yml'
 
 permissions:
@@ -84,6 +86,48 @@ jobs:
           ros2 pkg executables conveyor_nodes
           ros2 interface list | grep conveyor_interfaces
           gz sim --versions
+
+  amr:
+    name: Autonomous Mobile Robot build (ROS 2 Jazzy + Gazebo)
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+        working-directory: autonomous-mobile-robot
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install simulation and navigation dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-ros-gz ros-jazzy-rviz2 \
+            ros-jazzy-xacro ros-jazzy-robot-state-publisher ros-jazzy-gz-ros2-control \
+            ros-jazzy-diff-drive-controller ros-jazzy-joint-state-broadcaster \
+            ros-jazzy-robot-localization ros-jazzy-slam-toolbox ros-jazzy-nav2-bringup \
+            python3-pil python3-colcon-common-extensions cmake build-essential \
+            libegl-mesa0 libgl1-mesa-dri
+      - name: Build all packages and validate model and world
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --merge-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+          source install/local_setup.bash
+          xacro src/amr_description/urdf/amr.urdf.xacro > /tmp/ci-amr.urdf
+          gz sdf -p /tmp/ci-amr.urdf > /tmp/ci-amr.sdf
+          python3 src/amr_gazebo/scripts/engineering_center.py /tmp/ci-engineering-center.sdf
+          gz sdf -k /tmp/ci-engineering-center.sdf
+          ros2 launch amr_bringup amr.launch.py --show-args
+      - name: Smoke-test the simulated robot and navigation map
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/local_setup.bash
+          export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=3
+          ros2 launch amr_bringup amr.launch.py mode:=nav gui:=false rviz:=false > /tmp/ci-amr.log 2>&1 &
+          launch_pid=$!
+          trap 'kill -INT "$launch_pid" 2>/dev/null || true; wait "$launch_pid" || true' EXIT
+          if ! python3 tests/smoke.py --timeout 90; then
+            cat /tmp/ci-amr.log
+            exit 1
+          fi
 
   firmware:
     name: Firmware build (${{ matrix.env }})

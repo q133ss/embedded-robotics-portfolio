@@ -6,6 +6,6 @@
 | --- | --- | --- | --- |
 | 1 | [Smart Anti-Ice](smart-anti-ice/) | Контроллер антиобледенения на ESP32, хаб телеметрии на Raspberry Pi, эмуляция в браузере и ROS 2-мост | учебный проект, проверен эмуляцией и тестами |
 | 2 | [Smart Conveyor](smart-conveyor/) | Сортировочная линия на ROS 2 Jazzy: RGB-камера и OpenCV, физика Gazebo Harmonic, статистика в RViz2 | симуляция, приёмочные прогоны 32/32 |
-| 3 | — | скоро | |
+| 3 | [Autonomous Mobile Robot](autonomous-mobile-robot/) | Промышленный AMR, исследующий инженерный центр с LiDAR, SLAM Toolbox и Nav2 | симуляция ROS 2 Jazzy и Gazebo Harmonic |
 | 4 | — | скоро | |
 | 5 | — | скоро | |

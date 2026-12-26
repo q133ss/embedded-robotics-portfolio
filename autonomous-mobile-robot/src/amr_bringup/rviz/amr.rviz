@@ -1,0 +1,127 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: nav2_rviz_plugins/Navigation 2
+    Name: Navigation 2
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ''
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Reference grid
+      Enabled: false
+      Plane Cell Count: 24
+    - Class: rviz_default_plugins/Map
+      Name: SLAM / saved map
+      Enabled: true
+      Alpha: 0.88
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Map
+      Name: Global costmap
+      Enabled: false
+      Alpha: 0.45
+      Color Scheme: costmap
+      Topic:
+        Value: /global_costmap/costmap
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Map
+      Name: Local costmap
+      Enabled: true
+      Alpha: 0.38
+      Color Scheme: costmap
+      Topic:
+        Value: /local_costmap/costmap
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/RobotModel
+      Name: AMR
+      Enabled: true
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/LaserScan
+      Name: 360° LiDAR
+      Enabled: true
+      Size (m): 0.042
+      Size (Pixels): 3
+      Style: Points
+      Color Transformer: FlatColor
+      Color: 246; 135; 58
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/Path
+      Name: Global plan
+      Enabled: true
+      Color: 67; 216; 171
+      Line Style: Billboards
+      Line Width: 0.055
+      Topic:
+        Value: /plan
+    - Class: rviz_default_plugins/Path
+      Name: Local plan
+      Enabled: true
+      Color: 66; 167; 243
+      Line Style: Billboards
+      Line Width: 0.042
+      Topic:
+        Value: /local_plan
+    - Class: rviz_default_plugins/Pose
+      Name: Destination
+      Enabled: true
+      Color: 255; 208; 80
+      Topic:
+        Value: /amr/mission_goal
+    - Class: rviz_default_plugins/Pose
+      Name: RViz destination
+      Enabled: true
+      Color: 255; 208; 80
+      Topic:
+        Value: /goal_pose
+    - Class: rviz_default_plugins/Polygon
+      Name: Robot footprint
+      Enabled: true
+      Color: 94; 232; 191
+      Topic:
+        Value: /local_costmap/published_footprint
+    - Class: rviz_default_plugins/TF
+      Name: TF tree
+      Enabled: false
+      Show Names: true
+      Show Arrows: true
+      Marker Scale: 0.22
+    - Class: rviz_default_plugins/Image
+      Name: Onboard RGB
+      Enabled: false
+      Topic:
+        Value: /camera/image_raw
+        Reliability Policy: Best Effort
+  Enabled: true
+  Global Options:
+    Background Color: 30; 38; 44
+    Fixed Frame: map
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+    - Class: nav2_rviz_plugins/GoalTool
+      Topic:
+        Value: /goal_pose
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Map
+      Angle: 0
+      Scale: 37
+      X: 5.0
+      Y: 0.0
+Window Geometry:
+  Width: 1440
+  Height: 900

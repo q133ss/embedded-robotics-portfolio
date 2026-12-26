@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Display motion and collision-monitor state on the simulated robot."""
+import rclpy
+from nav2_msgs.msg import CollisionMonitorState
+from nav_msgs.msg import Odometry
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+from ros_gz_interfaces.msg import Entity, MaterialColor
+from std_msgs.msg import ColorRGBA
+
+
+class StatusBeacon(Node):
+    def __init__(self):
+        super().__init__('status_beacon')
+        # amr.urdf.xacro keeps the beacon in its own link with preserveFixedJoint, so
+        # the SDF visual name is derived only from that link and never shifts when
+        # other chassis visuals are added or reordered.
+        self.visual = self.declare_parameter(
+            'visual_name', 'status_beacon_link_fixed_joint_lump__status_beacon_visual').value
+        self.publisher = self.create_publisher(MaterialColor, '/amr/beacon_color', 1)
+        self.odometry = self.create_subscription(Odometry, '/odom', self.update_motion, 5)
+        self.monitor = self.create_subscription(
+            CollisionMonitorState, '/collision_monitor_state', self.update_protection, 5)
+        self.moving = False
+        self.protection = False
+        self.last_color = None
+        self.timer = self.create_timer(.25, self.show)
+
+    def update_motion(self, message):
+        twist = message.twist.twist
+        self.moving = abs(twist.linear.x) > .035 or abs(twist.angular.z) > .10
+
+    def update_protection(self, message):
+        self.protection = message.action_type != CollisionMonitorState.DO_NOTHING
+
+    def show(self):
+        if self.protection:
+            color = (.95, .33, .05)
+        elif self.moving:
+            color = (.03, .74, .80)
+        else:
+            color = (.58, .82, .13)
+        if color == self.last_color or self.publisher.get_subscription_count() == 0:
+            return
+
+        message = MaterialColor()
+        message.entity.name = self.visual
+        message.entity.type = Entity.VISUAL
+        message.ambient = ColorRGBA(r=color[0], g=color[1], b=color[2], a=1.0)
+        message.diffuse = message.ambient
+        message.emissive = ColorRGBA(r=color[0] * .55, g=color[1] * .55, b=color[2] * .55, a=1.0)
+        self.publisher.publish(message)
+        self.last_color = color
+
+
+def main():
+    rclpy.init()
+    node = StatusBeacon()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()

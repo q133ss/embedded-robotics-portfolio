@@ -1,0 +1,408 @@
+{
+  "environment": {
+    "distribution": "Ubuntu 24.04",
+    "runtime": "WSL2",
+    "ros": "Jazzy",
+    "gazebo_sim": "8.16.0"
+  },
+  "sensors": {
+    "laser_beams": 720,
+    "rgb_px": [
+      640,
+      360
+    ],
+    "imu_frame": "imu_link",
+    "joints": [
+      "caster_swivel_joint",
+      "caster_wheel_joint",
+      "left_wheel_joint",
+      "right_wheel_joint"
+    ],
+    "map_px": [
+      278,
+      399
+    ],
+    "map_to_lidar_tf": true
+  },
+  "missions": {
+    "tour": [
+      {
+        "goal": "hall",
+        "status": "reached",
+        "elapsed_wall_s": 20.25,
+        "position_error_m": 0.121,
+        "yaw_error_rad": 0.115,
+        "final_pose": [
+          9.908,
+          0.08,
+          -0.115
+        ],
+        "settled_twist": [
+          -0.0016,
+          0.0
+        ],
+        "obstacle_contacts": 0,
+        "floor_contact_samples": 14808
+      },
+      {
+        "goal": "warehouse",
+        "status": "reached",
+        "elapsed_wall_s": 33.25,
+        "position_error_m": 0.109,
+        "yaw_error_rad": 0.117,
+        "final_pose": [
+          1.908,
+          5.988,
+          0.117
+        ],
+        "settled_twist": [
+          -0.0003,
+          -0.0
+        ],
+        "obstacle_contacts": 0,
+        "floor_contact_samples": 23830
+      },
+      {
+        "goal": "lab",
+        "status": "reached",
+        "elapsed_wall_s": 35.05,
+        "position_error_m": 0.123,
+        "yaw_error_rad": 0.106,
+        "final_pose": [
+          8.105,
+          -6.336,
+          -1.465
+        ],
+        "settled_twist": [
+          -0.0103,
+          0.0
+        ],
+        "obstacle_contacts": 0,
+        "floor_contact_samples": 25534
+      }
+    ],
+    "static": [
+      {
+        "goal": "rack_north",
+        "status": "reached",
+        "elapsed_wall_s": 16.58,
+        "position_error_m": 0.097,
+        "yaw_error_rad": 0.113,
+        "final_pose": [
+          7.617,
+          6.6,
+          -0.113
+        ],
+        "settled_twist": [
+          -0.0041,
+          0.0
+        ],
+        "obstacle_contacts": 0,
+        "floor_contact_samples": 12048
+      }
+    ],
+    "dynamic": [
+      {
+        "goal": "hall",
+        "status": "reached",
+        "elapsed_wall_s": 24.66,
+        "position_error_m": 0.098,
+        "yaw_error_rad": 0.113,
+        "final_pose": [
+          9.932,
+          -0.071,
+          0.113
+        ],
+        "settled_twist": [
+          -0.0032,
+          -0.0
+        ],
+        "obstacle_contacts": 0,
+        "floor_contact_samples": 16372,
+        "plans_crossing_crate_before_insertion": 3,
+        "plans_diverted_around_crate": 5
+      }
+    ],
+    "blocked": [
+      {
+        "goal": "blocked_lab",
+        "status": "aborted",
+        "elapsed_wall_s": 20.15,
+        "position_error_m": null,
+        "yaw_error_rad": null,
+        "final_pose": [
+          7.689,
+          -2.49,
+          -0.715
+        ],
+        "settled_twist": [
+          -0.0027,
+          0.0
+        ],
+        "obstacle_contacts": 0,
+        "floor_contact_samples": 14817
+      }
+    ],
+    "narrow": [
+      {
+        "goal": "lab",
+        "status": "reached",
+        "elapsed_wall_s": 11.45,
+        "position_error_m": 0.105,
+        "yaw_error_rad": 0.133,
+        "final_pose": [
+          8.117,
+          -6.351,
+          -1.438
+        ],
+        "settled_twist": [
+          -0.0078,
+          -0.0
+        ],
+        "obstacle_contacts": 0,
+        "floor_contact_samples": 8470,
+        "corridor_centerline_max_error_m": 0.019
+      }
+    ],
+    "park": [
+      {
+        "goal": "park",
+        "status": "reached",
+        "elapsed_wall_s": 30.26,
+        "position_error_m": 0.121,
+        "yaw_error_rad": 0.111,
+        "final_pose": [
+          -0.926,
+          -0.095,
+          3.03
+        ],
+        "settled_twist": [
+          -0.0015,
+          0.0
+        ],
+        "obstacle_contacts": 0,
+        "floor_contact_samples": 22389
+      }
+    ]
+  },
+  "live_mapping": {
+    "map_px": [
+      279,
+      398
+    ],
+    "free_share": {
+      "hall": 1.0,
+      "warehouse": 1.0,
+      "lab": 1.0
+    }
+  },
+  "gui_launch": {
+    "gazebo_window": true,
+    "rviz_window": true,
+    "rviz_goal_reached": true
+  },
+  "recording_validation": {
+    "missions": {
+      "tour": [
+        {
+          "goal": "hall",
+          "status": "reached",
+          "elapsed_wall_s": 30.31,
+          "position_error_m": 0.149,
+          "yaw_error_rad": 0.118,
+          "final_pose": [
+            9.892,
+            0.103,
+            -0.118
+          ],
+          "settled_twist": [
+            -0.0015,
+            -0.0
+          ],
+          "obstacle_contacts": 0,
+          "floor_contact_samples": 14992
+        },
+        {
+          "goal": "warehouse",
+          "status": "reached",
+          "elapsed_wall_s": 35.95,
+          "position_error_m": 0.134,
+          "yaw_error_rad": 0.122,
+          "final_pose": [
+            1.907,
+            5.919,
+            0.122
+          ],
+          "settled_twist": [
+            -0.0006,
+            -0.0
+          ],
+          "obstacle_contacts": 0,
+          "floor_contact_samples": 22400
+        },
+        {
+          "goal": "lab",
+          "status": "reached",
+          "elapsed_wall_s": 41.06,
+          "position_error_m": 0.13,
+          "yaw_error_rad": 0.024,
+          "final_pose": [
+            8.122,
+            -6.323,
+            -1.547
+          ],
+          "settled_twist": [
+            -0.0102,
+            -0.0
+          ],
+          "obstacle_contacts": 0,
+          "floor_contact_samples": 25317
+        }
+      ],
+      "static": [
+        {
+          "goal": "rack_north",
+          "status": "reached",
+          "elapsed_wall_s": 23.71,
+          "position_error_m": 0.104,
+          "yaw_error_rad": 0.114,
+          "final_pose": [
+            7.601,
+            6.582,
+            -0.114
+          ],
+          "settled_twist": [
+            -0.0045,
+            0.0
+          ],
+          "obstacle_contacts": 0,
+          "floor_contact_samples": 11692
+        }
+      ],
+      "dynamic": [
+        {
+          "goal": "hall",
+          "status": "reached",
+          "elapsed_wall_s": 98.95,
+          "position_error_m": 0.101,
+          "yaw_error_rad": 0.121,
+          "final_pose": [
+            9.919,
+            -0.059,
+            0.121
+          ],
+          "settled_twist": [
+            -0.0031,
+            -0.0
+          ],
+          "obstacle_contacts": 0,
+          "floor_contact_samples": 16753,
+          "plans_crossing_crate_before_insertion": 15,
+          "plans_diverted_around_crate": 22
+        }
+      ],
+      "blocked": [
+        {
+          "goal": "blocked_lab",
+          "status": "aborted",
+          "elapsed_wall_s": 24.33,
+          "position_error_m": null,
+          "yaw_error_rad": null,
+          "final_pose": [
+            7.624,
+            -2.444,
+            -0.665
+          ],
+          "settled_twist": [
+            -0.0026,
+            0.0
+          ],
+          "obstacle_contacts": 0,
+          "floor_contact_samples": 14617
+        }
+      ],
+      "narrow": [
+        {
+          "goal": "lab",
+          "status": "reached",
+          "elapsed_wall_s": 52.52,
+          "position_error_m": 0.115,
+          "yaw_error_rad": 0.141,
+          "final_pose": [
+            8.121,
+            -6.339,
+            -1.43
+          ],
+          "settled_twist": [
+            -0.0102,
+            -0.0
+          ],
+          "obstacle_contacts": 0,
+          "floor_contact_samples": 8311,
+          "corridor_centerline_max_error_m": 0.013
+        }
+      ],
+      "park": [
+        {
+          "goal": "park",
+          "status": "reached",
+          "elapsed_wall_s": 124.47,
+          "position_error_m": 0.133,
+          "yaw_error_rad": 0.127,
+          "final_pose": [
+            -0.892,
+            -0.079,
+            3.014
+          ],
+          "settled_twist": [
+            -0.0021,
+            0.0
+          ],
+          "obstacle_contacts": 0,
+          "floor_contact_samples": 21787
+        }
+      ]
+    },
+    "live_mapping": {
+      "map_px": [
+        278,
+        366
+      ],
+      "free_share": {
+        "hall": 0.903,
+        "warehouse": 1.0,
+        "lab": 0.965
+      }
+    },
+    "gazebo_capture": {
+      "departure": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "received_frames": 400,
+        "queue_drops": 0
+      },
+      "obstacle": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "received_frames": 1584,
+        "queue_drops": 0
+      },
+      "corridor": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "received_frames": 660,
+        "queue_drops": 0
+      },
+      "parking": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 60,
+        "received_frames": 2160,
+        "queue_drops": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.8)
+project(amr_gazebo)
+find_package(ament_cmake REQUIRED)
+install(PROGRAMS scripts/engineering_center.py scripts/status_beacon DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY scripts DESTINATION share/${PROJECT_NAME} FILES_MATCHING PATTERN "*.py")
+install(DIRECTORY gui DESTINATION share/${PROJECT_NAME})
+ament_package()

@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""Run the engineering center's named goals, parking, and obstacle scenarios."""
+from argparse import ArgumentParser
+from dataclasses import dataclass
+import json
+import math
+from pathlib import Path
+import time
+
+from action_msgs.msg import GoalStatus
+from geometry_msgs.msg import PoseStamped
+from lifecycle_msgs.msg import State
+from lifecycle_msgs.srv import GetState
+from nav2_msgs.action import NavigateToPose
+from nav_msgs.msg import Odometry, Path as Plan
+from rclpy.action import ActionClient
+from rclpy.node import Node
+from rclpy.parameter import Parameter
+from rclpy.time import Time
+import rclpy
+from ros_gz_interfaces.msg import Contacts, Entity
+from ros_gz_interfaces.srv import DeleteEntity, SpawnEntity
+from tf2_msgs.msg import TFMessage
+from tf2_ros import Buffer, TransformException, TransformListener
+
+
+@dataclass(frozen=True)
+class Site:
+    x: float
+    y: float
+    yaw: float = 0.0
+
+
+SITES = {
+    'hall': Site(10.0, 0.0),
+    'warehouse': Site(1.8, 6.0),
+    'lab': Site(8.15, -6.45, -math.pi / 2),
+    'park': Site(-1.0, 0.0, math.pi),
+    'narrow_entry': Site(8.15, -2.05, -math.pi / 2),
+    'blocked_entry': Site(1.8, -0.5, -math.pi / 2),
+    'blocked_lab': Site(1.8, -5.6, -math.pi / 2),
+    'avoid_start': Site(1.7, 0.0),
+    'rack_north': Site(7.7, 6.55),
+}
+
+
+@dataclass(frozen=True)
+class Barrier:
+    name: str
+    x: float
+    y: float
+    width: float
+    depth: float
+
+    def sdf(self):
+        shape = f'<geometry><box><size>{self.width} {self.depth} .68</size></box></geometry>'
+        return f"""<sdf version="1.10"><model name="{self.name}">
+          <static>true</static><link name="barrier">
+          <collision name="collision">{shape}</collision>
+          <visual name="visual">{shape}<material>
+            <ambient>.75 .21 .065 1</ambient><diffuse>.96 .32 .08 1</diffuse>
+          </material></visual>
+          <visual name="reflector"><pose>0 0 .344 0 0 0</pose>
+            <geometry><box><size>{self.width * .8} {self.depth * .48} .009</size></box></geometry>
+            <material><ambient>.92 .83 .56 1</ambient><diffuse>.92 .83 .56 1</diffuse></material>
+          </visual></link></model></sdf>"""
+
+
+class Mission(Node):
+    def __init__(self):
+        super().__init__('amr_mission', parameter_overrides=[Parameter('use_sim_time', value=True)])
+        self.navigation = ActionClient(self, NavigateToPose, '/navigate_to_pose')
+        self.nav_state = self.create_client(GetState, '/bt_navigator/get_state')
+        self.insert = self.create_client(SpawnEntity, '/world/engineering_center/create')
+        self.delete = self.create_client(DeleteEntity, '/world/engineering_center/remove')
+        self.tf = Buffer()
+        self.listener = TransformListener(self.tf, self)
+        self.targets = self.create_publisher(PoseStamped, '/amr/mission_goal', 5)
+        self.plan_subscription = self.create_subscription(Plan, '/plan', self.record_plan, 10)
+        self.odom_subscription = self.create_subscription(Odometry, '/odom', self.record_speed, 10)
+        self.truth_subscription = self.create_subscription(
+            TFMessage, '/amr/ground_truth', self.record_truth, 10)
+        self.contact_subscriptions = [
+            self.create_subscription(Contacts, f'/amr/contacts/{part}', self.record_contacts, 16)
+            for part in ('chassis', 'left', 'right', 'caster')
+        ]
+        self.plans = []
+        self.plans_before_insertion = 0
+        self.speed = None
+        self.props = []
+        self.truth = None
+        self.contacts = set()
+        self.floor_contact_samples = 0
+
+    def record_plan(self, message):
+        self.plans.append([(p.pose.position.x, p.pose.position.y) for p in message.poses])
+
+    def record_speed(self, message):
+        twist = message.twist.twist
+        self.speed = (twist.linear.x, twist.angular.z)
+
+    def record_truth(self, message):
+        if message.transforms:
+            p = message.transforms[0].transform.translation
+            self.truth = (p.x, p.y)
+
+    def record_contacts(self, message):
+        for contact in message.contacts:
+            pair = (contact.collision1.name, contact.collision2.name)
+            if any('foundation::floor' in name for name in pair):
+                self.floor_contact_samples += 1
+            else:
+                self.contacts.add(pair)
+
+    def await_future(self, future, timeout):
+        rclpy.spin_until_future_complete(self, future, timeout_sec=timeout)
+        if not future.done():
+            raise TimeoutError('ROS 2 operation timed out')
+        return future.result()
+
+    def location(self):
+        try:
+            t = self.tf.lookup_transform('map', 'base_footprint', Time()).transform
+        except TransformException:
+            return None
+        return (t.translation.x, t.translation.y,
+                math.atan2(2 * (t.rotation.w * t.rotation.z + t.rotation.x * t.rotation.y),
+                           1 - 2 * (t.rotation.y ** 2 + t.rotation.z ** 2)))
+
+    def wait_for_navigation(self):
+        deadline = time.monotonic() + 55.0
+        while time.monotonic() < deadline:
+            if self.nav_state.wait_for_service(timeout_sec=1.0):
+                reply = self.await_future(self.nav_state.call_async(GetState.Request()), 5.0)
+                if reply.current_state.id == State.PRIMARY_STATE_ACTIVE and self.location():
+                    return
+                rclpy.spin_once(self, timeout_sec=.12)
+                time.sleep(.2)
+        raise RuntimeError('Nav2 and the localization transform did not become active')
+
+    def spawn(self, barrier):
+        if not self.insert.wait_for_service(timeout_sec=12.0):
+            raise RuntimeError('Gazebo spawn service is unavailable')
+        request = SpawnEntity.Request()
+        request.entity_factory.name = barrier.name
+        request.entity_factory.sdf = barrier.sdf()
+        request.entity_factory.pose.position.x = barrier.x
+        request.entity_factory.pose.position.y = barrier.y
+        request.entity_factory.pose.position.z = .34
+        if not self.await_future(self.insert.call_async(request), 10.0).success:
+            raise RuntimeError(f'Could not spawn {barrier.name}')
+        self.props.append(barrier)
+        print(f'Inserted {barrier.name} at Gazebo ({barrier.x:.2f}, {barrier.y:.2f})', flush=True)
+
+    def clear_props(self):
+        for barrier in reversed(self.props):
+            request = DeleteEntity.Request()
+            request.entity.name = barrier.name
+            request.entity.type = Entity.MODEL
+            reply = self.await_future(self.delete.call_async(request), 10.0)
+            if not reply.success:
+                raise RuntimeError(f'Could not remove {barrier.name}')
+        self.props.clear()
+
+    def navigate(self, name, timeout, inject=None, expected_failure=False):
+        target = SITES[name]
+        self.wait_for_navigation()
+        if not self.navigation.wait_for_server(timeout_sec=10.0):
+            raise RuntimeError('Nav2 NavigateToPose action is unavailable')
+        goal = NavigateToPose.Goal()
+        goal.pose.header.frame_id = 'map'
+        goal.pose.header.stamp = self.get_clock().now().to_msg()
+        goal.pose.pose.position.x = target.x
+        goal.pose.pose.position.y = target.y
+        goal.pose.pose.orientation.z = math.sin(target.yaw / 2)
+        goal.pose.pose.orientation.w = math.cos(target.yaw / 2)
+        self.targets.publish(goal.pose)
+        self.plans.clear()
+        self.plans_before_insertion = 0
+        self.contacts.clear()
+        self.floor_contact_samples = 0
+        handle = self.await_future(self.navigation.send_goal_async(goal), 12.0)
+        if not handle.accepted:
+            raise RuntimeError(f'Nav2 rejected {name}')
+        print(f'Goal {name} ({target.x:.2f}, {target.y:.2f})', flush=True)
+
+        started = time.monotonic()
+        result = handle.get_result_async()
+        trajectory = []
+        truth_trajectory = []
+        injection_sent = False
+        canceled_by_watchdog = False
+        try:
+            while not result.done():
+                rclpy.spin_once(self, timeout_sec=.12)
+                current = self.location()
+                if current is not None:
+                    if not trajectory or math.dist(current[:2], trajectory[-1][:2]) >= .04:
+                        trajectory.append(current)
+                    if inject and not injection_sent and inject(current):
+                        injection_sent = True
+                if self.truth is not None and (
+                    not truth_trajectory or math.dist(self.truth, truth_trajectory[-1]) >= .04
+                ):
+                    truth_trajectory.append(self.truth)
+                if time.monotonic() - started > timeout:
+                    self.await_future(handle.cancel_goal_async(), 8.0)
+                    self.await_future(result, 10.0)
+                    canceled_by_watchdog = True
+                    break
+        except BaseException:
+            if not result.done():
+                self.await_future(handle.cancel_goal_async(), 8.0)
+            raise
+        report = result.result()
+        if report is None:
+            raise RuntimeError(f'{name} finished without a Nav2 result')
+        if inject and not injection_sent:
+            raise RuntimeError('The obstacle trigger was never reached')
+        succeeded = report.status == GoalStatus.STATUS_SUCCEEDED
+        if expected_failure:
+            if succeeded or canceled_by_watchdog or report.status != GoalStatus.STATUS_ABORTED:
+                raise RuntimeError(f'Blocked goal did not abort naturally (status={report.status})')
+        elif not succeeded:
+            outcome = getattr(report, 'result', None)
+            code = getattr(outcome, 'error_code', None)
+            message = getattr(outcome, 'error_msg', '')
+            raise RuntimeError(f'{name} failed (status={report.status}, '
+                               f'code={code}, {message})')
+
+        settle_started = self.get_clock().now()
+        settle_deadline = time.monotonic() + min(90.0, timeout)
+        while (self.get_clock().now() - settle_started).nanoseconds < 1_000_000_000:
+            if time.monotonic() >= settle_deadline:
+                raise TimeoutError(f'Simulation time did not advance while {name} was settling')
+            rclpy.spin_once(self, timeout_sec=.10)
+        pose = self.location()
+        if pose is None:
+            raise RuntimeError('No map to base_footprint transform after navigation')
+        final_error = math.dist(pose[:2], (target.x, target.y))
+        yaw_error = abs(math.remainder(pose[2] - target.yaw, math.tau))
+        if succeeded and (final_error > .20 or yaw_error > .25):
+            raise RuntimeError(f'{name} outside tolerance: {final_error:.3f} m, {yaw_error:.3f} rad')
+        if self.speed is None or abs(self.speed[0]) > .025 or abs(self.speed[1]) > .12:
+            raise RuntimeError(f'{name} finished without settling to a stop: {self.speed}')
+        if self.contacts:
+            raise RuntimeError(f'{name} collided with scene geometry: {sorted(self.contacts)}')
+        if not truth_trajectory or self.floor_contact_samples == 0:
+            raise RuntimeError('Ground truth or wheel contact telemetry was unavailable')
+        print(f'  {"reached" if succeeded else "aborted safely"} in '
+              f'{time.monotonic() - started:.1f} s, final pose {pose}', flush=True)
+        return {
+            'goal': name, 'status': 'reached' if succeeded else 'aborted',
+            'elapsed_wall_s': round(time.monotonic() - started, 2),
+            'position_error_m': round(final_error, 3) if succeeded else None,
+            'yaw_error_rad': round(yaw_error, 3) if succeeded else None,
+            'final_pose': [round(value, 3) for value in pose],
+            'settled_twist': [round(value, 4) for value in self.speed],
+            'obstacle_contacts': len(self.contacts),
+            'floor_contact_samples': self.floor_contact_samples,
+            'gazebo_trajectory': [[round(value, 3) for value in p] for p in truth_trajectory],
+            'trajectory': [[round(value, 3) for value in p] for p in trajectory],
+        }
+
+    def scenario(self, name, timeout):
+        if name == 'tour':
+            return [self.navigate(site, timeout) for site in ('hall', 'warehouse', 'lab')]
+        if name == 'static':
+            self.navigate('warehouse', timeout)
+            result = self.navigate('rack_north', timeout)
+            if not any(4.6 < x < 5.5 and abs(y - 6.0) > .67 for x, y, _ in result['trajectory']):
+                raise RuntimeError('The route did not demonstrate passing the static rack')
+            return [result]
+        if name == 'narrow':
+            self.navigate('narrow_entry', timeout)
+            result = self.navigate('lab', timeout)
+            corridor = [(x, y) for x, y in result['gazebo_trajectory'] if 3.25 < x < 4.7]
+            if not corridor or any(abs(y - 3.15) > .30 for _, y in corridor):
+                raise RuntimeError('The robot did not traverse the intended narrow corridor')
+            result['corridor_centerline_max_error_m'] = round(
+                max(abs(y - 3.15) for _, y in corridor), 3)
+            return [result]
+        if name == 'dynamic':
+            self.navigate('avoid_start', timeout)
+
+            def inject(pose):
+                if pose[0] < 2.85:
+                    return False
+                self.plans_before_insertion = len(self.plans)
+                self.spawn(Barrier('pop_up_crate', 0.0, 0.0, 1.12, .88))
+                return True
+
+            result = self.navigate('hall', timeout, inject=inject)
+            result['plans_crossing_crate_before_insertion'] = sum(
+                any(4.58 < x < 5.42 and abs(y) < .52 for x, y in path)
+                for path in self.plans[:self.plans_before_insertion])
+            result['plans_diverted_around_crate'] = sum(
+                any(4.90 < x < 5.10 and abs(y) > .72 for x, y in path)
+                for path in self.plans[self.plans_before_insertion:])
+            if not any(4.55 < x < 5.45 and abs(y) > .72 for x, y, _ in result['trajectory']):
+                raise RuntimeError('The trajectory did not divert around the crate')
+            if not (result['plans_crossing_crate_before_insertion']
+                    and result['plans_diverted_around_crate']):
+                raise RuntimeError('No changed global plan was observed')
+            return [result]
+        if name == 'blocked':
+            self.navigate('blocked_entry', timeout)
+
+            def inject(pose):
+                if pose[1] > -.85:
+                    return False
+                self.spawn(Barrier('south_lab_gate', 3.42, -3.2, .42, 1.73))
+                self.spawn(Barrier('north_lab_gate', 4.33, 3.15, .41, 1.13))
+                return True
+
+            return [self.navigate('blocked_lab', timeout, inject=inject, expected_failure=True)]
+        return [self.navigate(name, timeout)]
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('scenario', choices=(*SITES, 'tour', 'static', 'narrow', 'dynamic', 'blocked'))
+    parser.add_argument('--timeout', type=float, default=160.0, help='Wall seconds per goal')
+    parser.add_argument('--report', type=Path, help='Write a JSON result with measured trajectory')
+    args = parser.parse_args()
+    rclpy.init(args=[])
+    node = Mission()
+    try:
+        try:
+            report = node.scenario(args.scenario, args.timeout)
+        finally:
+            node.clear_props()
+        if args.report:
+            args.report.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
