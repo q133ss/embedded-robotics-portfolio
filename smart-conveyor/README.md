@@ -1,10 +1,10 @@
 # Smart Conveyor
 
-> **English summary.** A ROS 2 sorting line prototype: an RGB camera inspects a part on a conveyor, ROS 2 picks a bin, and a pivoting chute sends the part into it under gravity. Physics runs in Gazebo Harmonic, perception in OpenCV, statistics and camera feed in RViz2. Acceptance runs: 32/32 parts sorted correctly in both full runs.
-
 ![Сортировочная линия в Gazebo](docs/images/gazebo.png)
 
-[Видео полного цикла сортировки](docs/images/demo.mp4) · [Камера и статистика в RViz2](docs/images/rviz.png)
+![Полный цикл сортировки: Gazebo и RViz2](docs/images/demo.gif)
+
+*Полный цикл сортировки, 49 с (GIF-превью; [исходное видео MP4](docs/images/demo.mp4)) · [Камера и статистика в RViz2](docs/images/rviz.png)*
 
 **Задача:** сортировать детали по цвету на ленточном конвейере. RGB-камера осматривает деталь, ROS 2 выбирает контейнер (красный, зелёный, синий или «неизвестно»), поворотный лоток направляет деталь под действием силы тяжести. Счётчик обновляется только после фактической посадки в контейнер — это проверяет физика Gazebo.
 
@@ -54,3 +54,7 @@ python3 tests/acceptance.py        # приёмочные прогоны, в о�
 [Архитектура и интерфейсы](docs/architecture.md) · [Установка и управление](docs/usage.md) · [Приёмочные проверки](docs/testing.md) · [Видео демонстрации](docs/images/demo.mp4)
 
 Лицензия [MIT](LICENSE).
+
+---
+
+**English summary.** A ROS 2 sorting line prototype: an RGB camera inspects a part on a conveyor, ROS 2 picks a bin, and a pivoting chute sends the part into it under gravity. Physics runs in Gazebo Harmonic, perception in OpenCV, statistics and camera feed in RViz2. Acceptance runs: 32/32 parts sorted correctly in both full runs.

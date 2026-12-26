@@ -1,10 +1,8 @@
 # Smart Anti-Ice
 
-> **English summary.** ESP32 anti-ice controller for a roof gutter and a downspout: a two-zone C++ state machine blocks gutter heating whenever the drain pipe is unavailable. A Raspberry Pi hub stores telemetry in SQLite and serves a local dashboard. The same C++ runs in a WebAssembly browser demo, host tests and a small ROS 2 bridge. Learning project: verified by emulation and tests, no physical bench.
-
 ![Структурная схема Smart Anti-Ice](docs/system-diagram.png)
 
-*Структурная схема (перерисована по ручному эскизу автора; исходник — [`docs/system-diagram.svg`](docs/system-diagram.svg)).*
+*Структурная схема.*
 
 **Задача:** не дать желобу и водосточной трубе обледенеть. ESP32 по датчикам температуры и влаги решает, когда греть зоны, и блокирует обогрев желоба, если труба недоступна (обрыв датчика, перегрев, ток при выключенном выходе, ручное отключение). Raspberry Pi собирает телеметрию по USB.
 
@@ -45,3 +43,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory demo   # из ката�
 [Логика автомата](docs/controller.md) · [Демо и сценарий](docs/demo.md) · [Стенд и распиновка](docs/bench.md) · [Силовой каскад](docs/power-stage.md) · [Raspberry Pi](docs/raspberry-pi.md) · [ROS 2](docs/ros2.md) · [Сборка, тесты и структура](docs/development.md)
 
 [Фото водостока на Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Large_icicle_coming_out_of_roof_gutter.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+---
+
+**English summary.** ESP32 anti-ice controller for a roof gutter and a downspout: a two-zone C++ state machine blocks gutter heating whenever the drain pipe is unavailable. A Raspberry Pi hub stores telemetry in SQLite and serves a local dashboard. The same C++ runs in a WebAssembly browser demo, host tests and a small ROS 2 bridge. Learning project: verified by emulation and tests, no physical bench.

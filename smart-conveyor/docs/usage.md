@@ -1,5 +1,7 @@
 # Установка, запуск и управление
 
+Демонстрация полного цикла: [GIF-превью](images/demo.gif) · [видео MP4](images/demo.mp4).
+
 Ubuntu 24.04 LTS · ROS 2 Jazzy · Gazebo Harmonic (Sim 8) · C++17 · Python 3.12 · OpenCV 4 · RViz2.
 
 Сначала настройте пакетный репозиторий ROS 2 для Ubuntu Noble. На чистой системе включите репозиторий Ubuntu Universe и установите источники ROS 2 по официальной инструкции. [Установка ROS 2 Jazzy](https://github.com/ros2/ros2_documentation/blob/jazzy/source/Installation/Ubuntu-Install-Debs.rst)
