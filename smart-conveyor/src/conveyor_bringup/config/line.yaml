@@ -1,0 +1,35 @@
+simulation:
+  start_running: true
+  initial_speed: 0.62
+  max_speed: 0.82
+  spawn_interval: 9.0
+  startup_delay: 2.5
+  max_parts: 0  # 0 keeps the deterministic sequence running.
+  sequence: [red, green, blue, unknown]
+  collection_delay: 1.25
+  transfer_timeout: 7.0
+  physics_step: 0.004
+  real_time_factor: 1.0
+  camera_rate: 20.0
+  camera_width: 320
+  camera_height: 240
+
+perception:
+  roi_width: 0.51
+  roi_height: 0.58
+  trigger_half_width: 0.14
+  max_timestamp_skew: 0.115
+  min_area_fraction: 0.009
+  confirmation_frames: 2
+  minimum_color_fraction: 0.60
+  red_low: [0, 115, 80, 11, 255, 255]
+  red_high: [168, 115, 80, 179, 255, 255]
+  green: [40, 100, 65, 88, 255, 255]
+  blue: [96, 105, 65, 139, 255, 255]
+
+controller:
+  lead_time: 1.15
+  decision_x: -0.77
+
+monitor:
+  report_period: 2.0

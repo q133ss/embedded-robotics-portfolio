@@ -1,0 +1,11 @@
+std_msgs/Header header
+string run_id
+string STOPPED=STOPPED
+string RUNNING=RUNNING
+string PAUSED=PAUSED
+string ERROR=ERROR
+string mode
+float64 speed
+float64 requested_speed
+float64 chute_angle
+bool chute_ready

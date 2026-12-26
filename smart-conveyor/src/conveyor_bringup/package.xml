@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>conveyor_bringup</name>
+  <version>1.0.0</version>
+  <description>Smart Conveyor scene, configuration, and simulation launch.</description>
+  <maintainer email="q133ss@users.noreply.github.com">q133ss</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>conveyor_gazebo</exec_depend>
+  <exec_depend>conveyor_nodes</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>ros_gz_interfaces</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

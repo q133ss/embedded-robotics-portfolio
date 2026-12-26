@@ -1,0 +1,11 @@
+std_msgs/Header header
+string run_id
+string mode
+float64 speed
+uint32 total
+uint32 red
+uint32 green
+uint32 blue
+uint32 unknown
+uint32 errors
+uint32 faults

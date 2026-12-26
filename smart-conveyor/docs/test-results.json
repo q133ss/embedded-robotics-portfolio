@@ -1,0 +1,525 @@
+{
+  "environment": {
+    "ubuntu": "24.04 LTS",
+    "ros": "Jazzy",
+    "gazebo_sim": "8.16.0",
+    "opencv": "4.6.0",
+    "physics_step_seconds": 0.004,
+    "camera_hz": 20,
+    "camera_resolution": [
+      320,
+      240
+    ]
+  },
+  "nominal_settings": {
+    "speed_mps": 0.62,
+    "min_spawn_interval_sim_seconds": 4.0,
+    "palette": [
+      "red",
+      "green",
+      "blue",
+      "unknown"
+    ]
+  },
+  "identical_nominal_outcomes": true,
+  "runs": {
+    "nominal-final-a": {
+      "run_id": "part_1798316017119673522",
+      "parts": 32,
+      "correct": 32,
+      "accuracy": 100.0,
+      "bins": {
+        "red": 8,
+        "green": 8,
+        "blue": 8,
+        "unknown": 8
+      },
+      "recognition_errors": 8,
+      "faults": 0,
+      "duplicate_admissions": 0,
+      "duplicate_detections": 0,
+      "duplicate_commands": 0,
+      "duplicate_landings": 0,
+      "admission_spacing_sim_seconds": 5.896,
+      "outcomes": [
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ]
+      ],
+      "case": "nominal"
+    },
+    "nominal-final-b": {
+      "run_id": "part_1798316034508969373",
+      "parts": 32,
+      "correct": 32,
+      "accuracy": 100.0,
+      "bins": {
+        "red": 8,
+        "green": 8,
+        "blue": 8,
+        "unknown": 8
+      },
+      "recognition_errors": 8,
+      "faults": 0,
+      "duplicate_admissions": 0,
+      "duplicate_detections": 0,
+      "duplicate_commands": 0,
+      "duplicate_landings": 0,
+      "admission_spacing_sim_seconds": 5.896,
+      "outcomes": [
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ]
+      ],
+      "case": "nominal"
+    },
+    "controls-final": {
+      "run_id": "part_1798316149800229758",
+      "parts": 8,
+      "correct": 8,
+      "accuracy": 100.0,
+      "bins": {
+        "red": 2,
+        "green": 2,
+        "blue": 2,
+        "unknown": 2
+      },
+      "recognition_errors": 2,
+      "faults": 0,
+      "duplicate_admissions": 0,
+      "duplicate_detections": 0,
+      "duplicate_commands": 0,
+      "duplicate_landings": 0,
+      "admission_spacing_sim_seconds": 4.904,
+      "outcomes": [
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ],
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ]
+      ],
+      "case": "controls"
+    },
+    "clean-fallback": {
+      "run_id": "part_1798316357749162268",
+      "parts": 1,
+      "correct": 1,
+      "accuracy": 100.0,
+      "bins": {
+        "unknown": 1
+      },
+      "recognition_errors": 1,
+      "faults": 0,
+      "duplicate_admissions": 0,
+      "duplicate_detections": 0,
+      "duplicate_commands": 0,
+      "duplicate_landings": 0,
+      "admission_spacing_sim_seconds": 0.0,
+      "outcomes": [
+        [
+          "unknown",
+          "no_detection",
+          "unknown"
+        ]
+      ],
+      "case": "fallback"
+    },
+    "pacing-final": {
+      "run_id": "part_1798316861316330816",
+      "parts": 4,
+      "correct": 4,
+      "accuracy": 100.0,
+      "bins": {
+        "red": 1,
+        "green": 1,
+        "blue": 1,
+        "unknown": 1
+      },
+      "recognition_errors": 1,
+      "faults": 0,
+      "duplicate_admissions": 0,
+      "duplicate_detections": 0,
+      "duplicate_commands": 0,
+      "duplicate_landings": 0,
+      "admission_spacing_sim_seconds": 9.0,
+      "outcomes": [
+        [
+          "red",
+          "recognized",
+          "red"
+        ],
+        [
+          "green",
+          "recognized",
+          "green"
+        ],
+        [
+          "blue",
+          "recognized",
+          "blue"
+        ],
+        [
+          "unknown",
+          "unsupported_color",
+          "unknown"
+        ]
+      ],
+      "scheduled_spawn_interval_sim_seconds": 9.0,
+      "intervals_sim_seconds": [
+        9.0,
+        9.0,
+        9.0
+      ],
+      "case": "pacing"
+    }
+  }
+}

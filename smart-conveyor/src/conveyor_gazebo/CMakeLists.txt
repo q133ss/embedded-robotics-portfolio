@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.16)
+project(conveyor_gazebo)
+
+find_package(ament_cmake REQUIRED)
+find_package(gz_sim_vendor REQUIRED)
+find_package(gz-sim8 REQUIRED)
+find_package(conveyor_interfaces REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
+
+add_library(smart_conveyor_system SHARED src/conveyor_system.cpp)
+target_compile_features(smart_conveyor_system PRIVATE cxx_std_17)
+target_compile_options(smart_conveyor_system PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(smart_conveyor_system gz-sim8::gz-sim8)
+ament_target_dependencies(smart_conveyor_system conveyor_interfaces rclcpp std_msgs std_srvs)
+install(TARGETS smart_conveyor_system LIBRARY DESTINATION lib)
+ament_package()

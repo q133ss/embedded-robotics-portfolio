@@ -1,14 +1,16 @@
-name: Smart Anti-Ice CI
+name: Portfolio CI
 
 on:
   push:
     branches: [main]
     paths:
       - 'smart-anti-ice/**'
+      - 'smart-conveyor/**'
       - '.github/workflows/ci.yml'
   pull_request:
     paths:
       - 'smart-anti-ice/**'
+      - 'smart-conveyor/**'
       - '.github/workflows/ci.yml'
 
 permissions:
@@ -57,6 +59,31 @@ jobs:
           colcon build --packages-select smart_anti_ice_bridge
           source install/setup.bash
           ros2 pkg executables smart_anti_ice_bridge
+
+  conveyor:
+    name: Smart Conveyor build (ROS 2 Jazzy + Gazebo)
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Gazebo, RViz2 and cv_bridge
+        run: |
+          apt-get update
+          apt-get install -y ros-jazzy-ros-gz ros-jazzy-rviz2 ros-jazzy-cv-bridge python3-opencv
+
+      - name: Build all four packages with colcon
+        working-directory: smart-conveyor
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --merge-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+          source install/local_setup.bash
+          ros2 pkg executables conveyor_nodes
+          ros2 interface list | grep conveyor_interfaces
+          gz sim --versions
 
   firmware:
     name: Firmware build (${{ matrix.env }})

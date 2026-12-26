@@ -1,0 +1,6 @@
+# red, green, blue, unknown (a yellow test piece)
+string color
+---
+bool success
+string object_id
+string message
