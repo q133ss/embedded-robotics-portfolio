@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  native-tests:
+    name: Host tests (controller, hub, ROS 2 bridge)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: smart-anti-ice
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and run controller scenarios
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -I firmware/include tests/controller_test.cpp -o controller_test
+          ./controller_test
+
+      - name: Hub unit tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: ROS 2 bridge offline tests
+        run: python3 -m unittest discover -s ros2/smart_anti_ice_bridge/test -p "test_*.py" -v
+
+      - name: Deployment script syntax
+        run: |
+          sh -n deploy/install.sh
+          sh -n demo/build-wasm.sh
+
+  firmware:
+    name: Firmware build (${{ matrix.env }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [esp32dev, esp32dev_power]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache PlatformIO packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('smart-anti-ice/firmware/platformio.ini') }}
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build ${{ matrix.env }}
+        run: pio run -d smart-anti-ice/firmware -e ${{ matrix.env }}
+
+  wasm:
+    name: WebAssembly matches controller.h
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Clang and LLD
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld
+
+      - name: Rebuild controller.wasm
+        run: sh smart-anti-ice/demo/build-wasm.sh
+
+      - name: Check that the committed artifact is up to date
+        run: |
+          if ! git diff --quiet -- smart-anti-ice/demo/controller.wasm; then
+            echo "::error::demo/controller.wasm is out of date; run 'sh demo/build-wasm.sh' and commit the result"
+            git diff --stat -- smart-anti-ice/demo/controller.wasm
+            exit 1
+          fi
