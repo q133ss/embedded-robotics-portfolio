@@ -1,0 +1,25 @@
+# systemd unit template. deploy/install.sh substitutes @USER@ and @PREFIX@.
+[Unit]
+Description=Smart Anti-Ice telemetry hub (ESP32 USB -> SQLite -> HTTP dashboard)
+Documentation=https://github.com/q133ss/embedded-robotics-portfolio/tree/main/smart-anti-ice
+After=multi-user.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=@USER@
+SupplementaryGroups=dialout
+WorkingDirectory=@PREFIX@
+ExecStart=@PREFIX@/.venv/bin/python @PREFIX@/hub.py --serial /dev/smart-anti-ice --db @PREFIX@/telemetry.sqlite3 --retention-days 30
+Restart=always
+RestartSec=3
+
+# The hub only needs its own directory and the serial device.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@PREFIX@
+
+[Install]
+WantedBy=multi-user.target

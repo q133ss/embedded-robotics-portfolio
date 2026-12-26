@@ -1,0 +1,7 @@
+# Stable device name for the ESP32 USB-UART bridge used on the bench.
+# Covers the common CP210x (10c4:ea60), CH340 (1a86:7523) and FTDI (0403:6001) adapters.
+# Install: sudo cp deploy/99-smart-anti-ice.rules /etc/udev/rules.d/
+#          sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=tty
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", SYMLINK+="smart-anti-ice", GROUP="dialout", MODE="0660"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", SYMLINK+="smart-anti-ice", GROUP="dialout", MODE="0660"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", SYMLINK+="smart-anti-ice", GROUP="dialout", MODE="0660"

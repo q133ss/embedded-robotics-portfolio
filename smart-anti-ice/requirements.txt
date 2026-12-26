@@ -1,0 +1,3 @@
+# Runtime dependency of the Raspberry Pi telemetry hub (hub.py).
+# The web dashboard itself uses only the Python standard library.
+pyserial==3.5
