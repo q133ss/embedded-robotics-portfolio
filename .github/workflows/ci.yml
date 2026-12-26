@@ -1,9 +1,15 @@
-name: CI
+name: Smart Anti-Ice CI
 
 on:
   push:
     branches: [main]
+    paths:
+      - 'smart-anti-ice/**'
+      - '.github/workflows/ci.yml'
   pull_request:
+    paths:
+      - 'smart-anti-ice/**'
+      - '.github/workflows/ci.yml'
 
 permissions:
   contents: read

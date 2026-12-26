@@ -2,7 +2,7 @@
 
 > Учебный проект: физически стенд не собран. Ниже — описание подключения и распиновки, под которое написана прошивка; проверяется всё эмуляцией и тестами.
 >
-> Силовой каскад (MOSFET + INA219) вынесен в отдельную спецификацию [power-stage.md](power-stage.md). Установка хаба на Raspberry Pi как systemd-сервиса — [raspberry-pi.md](raspberry-pi.md), ROS 2-мост — [ros2.md](ros2.md). Эскиз системы — [sketch.png](sketch.png).
+> Силовой каскад (MOSFET + INA219) вынесен в отдельную спецификацию [power-stage.md](power-stage.md). Установка хаба на Raspberry Pi как systemd-сервиса — [raspberry-pi.md](raspberry-pi.md), ROS 2-мост — [ros2.md](ros2.md).
 
 ## Подключение ESP32 Dev Module
 

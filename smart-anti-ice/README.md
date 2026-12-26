@@ -2,9 +2,7 @@
 
 > **English summary.** An anti-ice controller for a roof gutter and a downspout. An ESP32 runs a two-zone state machine and blocks gutter heating whenever the drain pipe is unavailable (probe failure, overheat, current while the output is off). A Raspberry Pi stores the telemetry received over USB in SQLite and serves a local dashboard. The same C++ controller is compiled to WebAssembly for the browser demo, tested on the host, and exposed to ROS 2 by a small bridge package. See the [portfolio README](../README.md) for the overview.
 
-![Эскиз системы: объект, стенд и правило блокировки](docs/sketch.png)
-
-*Эскиз системы (`docs/sketch.svg`): что обогревается, из чего собран стенд и главное правило блокировки. Это отрисованная схема, а не фотография бумаги. Здесь же лежат [принципиальная логика состояний](#как-работает-автомат), [спецификация силового каскада](docs/power-stage.md) и [ROS 2-мост](docs/ros2.md).*
+*Здесь лежат [принципиальная логика состояний](#как-работает-автомат), [спецификация силового каскада](docs/power-stage.md) и [ROS 2-мост](docs/ros2.md). Схема системы — рисунок автора, будет добавлен в `docs/`.*
 
 Контроллер антиобледенения кровельного желоба и водосточной трубы. ESP32 решает, когда включать зоны, и блокирует обогрев желоба, когда труба недоступна. Raspberry Pi собирает телеметрию по USB и сохраняет её в SQLite. Проект учебный: физического стенда нет, поэтому всё проверяется эмуляцией (тот же C++ в WebAssembly), хостовыми тестами и сборкой прошивки.
 
@@ -19,7 +17,7 @@
 | Браузерное демо | `demo/` | Тот же автомат, собранный в WebAssembly; сценарии и панель без железа |
 | Силовой каскад | `docs/power-stage.md`, окружение `esp32dev_power` | 12 В, MOSFET + INA219: ток после OFF становится реальным измерением |
 | ROS 2 | `ros2/smart_anti_ice_bridge` | Топики телеметрии и `DiagnosticArray` поверх локального API хаба |
-| CI | `.github/workflows/ci.yml` | Хостовые тесты, обе сборки прошивки, проверка актуальности `controller.wasm` |
+| CI | `.github/workflows/ci.yml` (в корне репозитория, фильтр по `smart-anti-ice/**`) | Хостовые тесты, обе сборки прошивки, ROS 2-сборка, проверка актуальности `controller.wasm` |
 
 ## Как работает автомат
 
@@ -57,7 +55,7 @@ smart-anti-ice/
   demo/              index.html, app.js, controller-wasm.cpp, controller.wasm, build-wasm.sh
   deploy/            smart-anti-ice.service, 99-smart-anti-ice.rules, install.sh
   ros2/              smart_anti_ice_bridge/ (ament_python)
-  docs/              bench.md, power-stage.md, raspberry-pi.md, ros2.md, sketch.svg/png, dashboard.png
+  docs/              bench.md, power-stage.md, raspberry-pi.md, ros2.md, dashboard.png
   tests/             controller_test.cpp, test_hub.py
   requirements.txt   pyserial==3.5
 ```
@@ -130,6 +128,5 @@ sh demo/build-wasm.sh
 - Силовой каскад — спецификация: окружение `esp32dev_power` собирается, но на реальной нагрузке не проверялось. Обнаружение тока после OFF в эмуляции моделируется программно.
 - Реальный сетевой обогрев требует отдельного электротехнического проекта и независимых аппаратных защит.
 - Осадки и SHT31 пока только телеметрия.
-- Эскиз в начале README — отрисованная схема (`docs/sketch.svg`), а не фотография бумаги.
 
 [Фото водостока на Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Large_icicle_coming_out_of_roof_gutter.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
