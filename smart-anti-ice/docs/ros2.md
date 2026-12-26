@@ -81,4 +81,6 @@ ros2 bag record -o anti_ice_session /anti_ice/telemetry /anti_ice/diagnostics /a
 python3 -m unittest discover -s ros2/smart_anti_ice_bridge/test -p "test_*.py"
 ```
 
-Сам узел `bridge.py` требует `rclpy` и проверяется запуском в установленном ROS 2: `ros2 launch ...` и `ros2 topic echo` выше. В CI без ROS 2 выполняются только офлайн-тесты; при желании их можно дополнить job-ом с контейнером `ros:jazzy` и `colcon test`.
+Сам узел `bridge.py` требует `rclpy`. Пакет собран через `colcon` и проверен end-to-end в ROS 2 Jazzy (Ubuntu 24.04, WSL): эмулятор ESP32 пишет JSON Lines в псевдотерминал, `hub.py` читает его как последовательный порт и отдаёт `/api/latest`, нода публикует топики. Подтверждено: `ros2 topic list` показывает все топики из таблицы, `ros2 topic echo` отдаёт `telemetry`, `zone1/surface_temperature`, `zone2/heating_command`; в фазе обрыва датчика трубы диагностика приходит с сообщениями `sensor_fault: sensor fault: temperature probe reading is invalid` и `blocked: gutter blocked: drain pipe is unavailable for meltwater`.
+
+В CI (`.github/workflows/ci.yml`) джоб `ros2` собирает пакет в контейнере `ros:jazzy-ros-base` и проверяет, что `ros2 pkg executables` видит `telemetry_bridge`; офлайн-тесты логики идут в джобе `native-tests`.

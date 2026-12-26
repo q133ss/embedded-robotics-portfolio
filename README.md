@@ -27,8 +27,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory smart-anti-ice/demo
 - **Safety logic.** Hysteresis, a drying timer, latched `overheat` and `unexpected_current` alarms, a cascade interlock ("pipe unavailable -> gutter blocked"), a forced drain-support mode, and 32-bit `millis()` wrap-around handling.
 - **Telemetry path.** JSON Lines at 1 Hz over USB, validated field by field by `hub.py`, stored in SQLite (WAL), served only on loopback, exported to CSV.
 - **Raspberry Pi deployment.** `deploy/install.sh`, a systemd unit, a udev rule for a stable `/dev/smart-anti-ice`, SQLite retention pruning and a runbook in [docs/raspberry-pi.md](smart-anti-ice/docs/raspberry-pi.md).
-- **Power stage.** [docs/power-stage.md](smart-anti-ice/docs/power-stage.md) specifies a 12 V MOSFET + INA219 build; the `esp32dev_power` firmware environment reads two current sensors and feeds real overcurrent detection into the state machine.
-- **ROS 2 bridge.** `ros2/smart_anti_ice_bridge` republishes hub telemetry as ROS 2 topics and `DiagnosticArray`, see [docs/ros2.md](smart-anti-ice/docs/ros2.md).
+- **Power stage.** [docs/power-stage.md](smart-anti-ice/docs/power-stage.md) specifies a 12 V MOSFET + INA219 build (not assembled yet); the `esp32dev_power` firmware environment reads two current sensors and feeds overcurrent detection into the state machine.
+- **ROS 2 bridge.** `ros2/smart_anti_ice_bridge` republishes hub telemetry as ROS 2 topics and `DiagnosticArray`, see [docs/ros2.md](smart-anti-ice/docs/ros2.md). Built with colcon and run end-to-end under ROS 2 Jazzy: emulated ESP32 stream → hub → topics and diagnostics.
 - **CI.** Host tests, both firmware environments and a WebAssembly drift check run on every push.
 
 ### Repository layout
@@ -47,7 +47,7 @@ smart-anti-ice/
 
 ### Honest status
 
-Working and tested on a laptop: controller logic, hub, browser demo, ROS 2 bridge mapping. The system sketch above is a rendered drawing (`docs/sketch.svg`), not a photograph of paper. Not yet shown: photos and video of a live breadboard, and the power stage has not been assembled or measured. The bench currently drives LEDs, so overcurrent detection is simulated in the demo and implemented in firmware but unverified on real hardware. 230 V mains heating is out of scope of the bench and would need a certified contactor, fuses and a separate electrical design.
+This is a learning project: there is no physical bench, so there are no photos or videos. It is verified by emulation and tests instead: the browser demo runs the same C++ controller through WebAssembly, the C++ scenario tests and the Python tests run in CI, and PlatformIO builds both firmware environments (`esp32dev` for the LED bench, `esp32dev_power` with two INA219 sensors). The system sketch above is a rendered drawing (`docs/sketch.svg`), not a photograph of paper. The power stage is a specification and has not been assembled or measured; overcurrent detection is simulated in the demo and implemented in firmware, but unverified on real hardware. 230 V mains heating is out of scope and would need a certified contactor, fuses and a separate electrical design.
 
 ## License
 

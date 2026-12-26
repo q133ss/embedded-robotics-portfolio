@@ -34,6 +34,21 @@ jobs:
           sh -n deploy/install.sh
           sh -n demo/build-wasm.sh
 
+  ros2:
+    name: ROS 2 Jazzy build
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build package with colcon
+        working-directory: smart-anti-ice/ros2
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --packages-select smart_anti_ice_bridge
+          source install/setup.bash
+          ros2 pkg executables smart_anti_ice_bridge
+
   firmware:
     name: Firmware build (${{ matrix.env }})
     runs-on: ubuntu-latest

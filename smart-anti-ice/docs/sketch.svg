@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1320" viewBox="0 0 1600 1320">
   <defs>
     <pattern id="wood" width="160" height="160" patternUnits="userSpaceOnUse">
       <rect width="160" height="160" fill="#8f6b47"/>
@@ -27,94 +27,114 @@
     </filter>
   </defs>
 
-  <rect width="1600" height="1200" fill="url(#wood)"/>
+  <rect width="1600" height="1320" fill="url(#wood)"/>
 
-  <g transform="rotate(-0.55 800 600)">
-    <rect x="34" y="28" width="1532" height="1132" rx="4" fill="url(#paper)" filter="url(#shadow)"/>
-    <rect x="34" y="28" width="1532" height="1132" rx="4" fill="url(#grid)"/>
-    <rect x="34" y="28" width="1532" height="1132" rx="4" fill="url(#vignette)"/>
+  <g transform="rotate(-0.5 800 660)">
+    <rect x="34" y="28" width="1532" height="1262" rx="4" fill="url(#paper)" filter="url(#shadow)"/>
+    <rect x="34" y="28" width="1532" height="1262" rx="4" fill="url(#grid)"/>
+    <rect x="34" y="28" width="1532" height="1262" rx="4" fill="url(#vignette)"/>
 <g filter="url(#rough)" fill="none" stroke="#17255c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M556 106 H1046"/>
-      <!-- objects -->
-      <rect x="40" y="124" width="1520" height="324" rx="10"/>
-      <rect x="64" y="106" width="310" height="40" rx="6" fill="#fffdf6"/>
-      <rect x="100" y="170" width="42" height="246"/>
-      <path d="M142 176 L100 208 M142 204 L100 236 M142 232 L100 264 M142 260 L100 292 M142 288 L100 320 M142 316 L100 348 M142 344 L100 376 M142 372 L100 404 M142 396 L114 420"/>
-      <path d="M142 180 L434 278" stroke-width="8"/>
-      <path d="M142 199 L402 282"/>
-      <path d="M198 288 V300"/>
-      <path d="M168 300 H644 M168 300 V340 H600 M600 340 V434 M644 300 V434"/>
-      <path d="M198 318 H576 Q606 318 621 343 V430" stroke="#e8590c" stroke-width="6" stroke-dasharray="14 10"/>
-      <circle cx="300" cy="338" r="9" fill="#fffdf6"/>
-      <circle cx="420" cy="318" r="9" fill="#fffdf6"/>
-      <circle cx="603" cy="376" r="9" fill="#fffdf6"/>
-      <circle cx="622" cy="398" r="9" fill="#fffdf6"/>
-      <path d="M268 382 L293 347 M420 374 L420 329 M710 352 L612 372 M710 416 L633 400"/>
-      <!-- bench -->
-      <rect x="40" y="474" width="1520" height="552" rx="10"/>
-      <rect x="64" y="456" width="610" height="40" rx="6" fill="#fffdf6"/>
-      <rect x="70" y="504" width="350" height="94" rx="8"/>
-      <rect x="70" y="620" width="350" height="94" rx="8"/>
-      <rect x="70" y="736" width="350" height="112" rx="8"/>
-      <path d="M420 551 H478 M468 540 L484 551 L468 562"/>
-      <path d="M420 667 H478 M468 656 L484 667 L468 678"/>
-      <path d="M420 792 H478 M468 781 L484 792 L468 803"/>
-      <rect x="500" y="504" width="360" height="356" rx="10"/>
-      <rect x="930" y="504" width="600" height="100" rx="8"/>
-      <rect x="930" y="630" width="600" height="100" rx="8"/>
-      <rect x="930" y="782" width="600" height="110" rx="8"/>
-      <path d="M860 554 H914 M904 543 L920 554 L904 565"/>
-      <path d="M860 680 H914 M904 669 L920 680 L904 691"/>
-      <path d="M860 838 H914 M904 827 L920 838 L904 849"/>
+      <path d="M570 104 H1030"/>
+      <!-- band A: object -->
+      <rect x="40" y="166" width="1520" height="292" rx="10"/>
+      <rect x="64" y="148" width="310" height="40" rx="6" fill="#fffdf6"/>
+      <rect x="100" y="200" width="42" height="222"/>
+      <path d="M142 206 L100 238 M142 233 L100 265 M142 260 L100 292 M142 287 L100 319 M142 314 L100 346 M142 341 L100 373 M142 368 L100 400 M142 395 L115 422"/>
+      <path d="M142 208 L434 292" stroke-width="8"/>
+      <path d="M142 226 L404 296"/>
+      <path d="M198 300 V312"/>
+      <path d="M168 312 H642 M168 312 V348 H600 M600 348 V426 M642 312 V426"/>
+      <path d="M198 330 H576 Q606 330 621 353 V424" stroke="#e8590c" stroke-width="6" stroke-dasharray="14 10"/>
+      <circle cx="300" cy="348" r="9" fill="#fffdf6"/>
+      <circle cx="420" cy="330" r="9" fill="#fffdf6"/>
+      <circle cx="603" cy="382" r="9" fill="#fffdf6"/>
+      <circle cx="622" cy="402" r="9" fill="#fffdf6"/>
+      <path d="M266 390 L293 356 M420 384 L420 340 M700 360 L612 380 M700 420 L632 404"/>
+      <!-- band B: firmware -->
+      <rect x="40" y="486" width="1520" height="392" rx="10"/>
+      <rect x="64" y="468" width="560" height="40" rx="6" fill="#fffdf6"/>
+      <rect x="70" y="512" width="350" height="92" rx="8"/>
+      <rect x="70" y="616" width="350" height="92" rx="8"/>
+      <rect x="70" y="720" width="350" height="118" rx="8"/>
+      <path d="M420 558 H478 M468 547 L484 558 L468 569"/>
+      <path d="M420 662 H478 M468 651 L484 662 L468 673"/>
+      <path d="M420 779 H478 M468 768 L484 779 L468 790"/>
+      <rect x="500" y="512" width="360" height="326" rx="10"/>
+      <rect x="930" y="512" width="600" height="96" rx="8"/>
+      <rect x="930" y="622" width="600" height="96" rx="8"/>
+      <rect x="930" y="754" width="600" height="96" rx="8"/>
+      <path d="M860 560 H914 M904 549 L920 560 L904 571"/>
+      <path d="M860 670 H914 M904 659 L920 670 L904 681"/>
+      <path d="M860 802 H914 M904 791 L920 802 L904 813"/>
+      <!-- band C: verified by emulation and tests -->
+      <rect x="40" y="904" width="1520" height="250" rx="10"/>
+      <rect x="64" y="886" width="560" height="40" rx="6" fill="#fffdf6"/>
+      <rect x="70" y="936" width="470" height="190" rx="8"/>
+      <rect x="566" y="936" width="440" height="190" rx="8"/>
+      <rect x="1032" y="936" width="498" height="190" rx="8"/>
       <!-- callout -->
-      <rect x="40" y="1052" width="1520" height="92" rx="10" stroke="#e8590c" stroke-width="5"/>
+      <rect x="40" y="1176" width="1520" height="84" rx="10" stroke="#e8590c" stroke-width="5"/>
     </g>
 <g font-family="'Segoe Print','Comic Sans MS',cursive" font-weight="700" fill="#17255c" text-anchor="middle">
-      <text x="800" y="86" font-size="64">Smart Anti-Ice</text>
-      <text x="219" y="135" font-size="24">ОБЪЕКТ · ЦЕЛЬ</text>
-      <text x="250" y="398" font-size="30">16</text>
-      <text x="420" y="392" font-size="30">17</text>
-      <text x="716" y="360" font-size="30" text-anchor="start">18</text>
-      <text x="716" y="426" font-size="30" text-anchor="start">19</text>
+      <text x="800" y="84" font-size="60">Smart Anti-Ice</text>
+      <text x="800" y="140" font-size="23" font-weight="400">учебный проект · прошивка + эмуляция, без физического железа</text>
 
-      <text x="800" y="188" font-size="32" text-anchor="start">Датчики DS18B20 ×4</text>
-      <text x="800" y="234" font-size="28" text-anchor="start">16 · поверхность желоба</text>
-      <text x="800" y="276" font-size="28" text-anchor="start">17 · кабель желоба (греющий)</text>
-      <text x="800" y="318" font-size="28" text-anchor="start">18 · поверхность трубы</text>
-      <text x="800" y="360" font-size="28" text-anchor="start">19 · кабель трубы (греющий)</text>
-      <text x="800" y="398" font-size="21" font-weight="400" text-anchor="start">на стенде — 4 отдельных DS18B20 на GPIO 16–19,</text>
-      <text x="800" y="426" font-size="21" font-weight="400" text-anchor="start">по одному на каждую позицию 16–19</text>
+      <text x="219" y="178" font-size="24">ОБЪЕКТ · ЦЕЛЬ</text>
+      <text x="250" y="404" font-size="29">16</text>
+      <text x="420" y="400" font-size="29">17</text>
+      <text x="706" y="366" font-size="29" text-anchor="start">18</text>
+      <text x="706" y="432" font-size="29" text-anchor="start">19</text>
+      <text x="790" y="206" font-size="30" text-anchor="start">Датчики DS18B20 ×4</text>
+      <text x="790" y="250" font-size="27" text-anchor="start">16 · поверхность желоба</text>
+      <text x="790" y="290" font-size="27" text-anchor="start">17 · кабель желоба (греющий)</text>
+      <text x="790" y="330" font-size="27" text-anchor="start">18 · поверхность трубы</text>
+      <text x="790" y="370" font-size="27" text-anchor="start">19 · кабель трубы (греющий)</text>
+      <text x="790" y="408" font-size="20" font-weight="400" text-anchor="start">в прошивке — 4 отдельные шины OneWire: GPIO 16 · 17 · 18 · 19</text>
+      <text x="790" y="434" font-size="20" font-weight="400" text-anchor="start">по одному датчику на каждую позицию</text>
 
-      <text x="369" y="487" font-size="25">Стенд · реализовано (низковольтный)</text>
+      <text x="344" y="497" font-size="23">Прошивка ESP32 · PlatformIO (не собрана)</text>
+      <text x="245" y="548" font-size="23">DS18B20 ×4 · GPIO 16–19</text>
+      <text x="245" y="582" font-size="19" font-weight="400">по шине OneWire на датчик</text>
+      <text x="245" y="652" font-size="23">SHT31 · SDA 21 / SCL 22</text>
+      <text x="245" y="686" font-size="19" font-weight="400">0x44 · только телеметрия</text>
+      <text x="245" y="752" font-size="22">Вода: GPIO 32 / 33</text>
+      <text x="245" y="784" font-size="20">Осадки: GPIO 27 · телеметрия</text>
+      <text x="245" y="816" font-size="22">Сброс аварии: GPIO 13</text>
 
-      <text x="245" y="543" font-size="30">DS18B20 ×4</text>
-      <text x="245" y="581" font-size="19" font-weight="400">GPIO 16–19 · 4 линии OneWire</text>
+      <text x="680" y="622" font-size="62">ESP32</text>
+      <text x="680" y="678" font-size="30">автомат двух зон</text>
+      <text x="680" y="718" font-size="21" font-weight="400">11 состояний</text>
+      <text x="680" y="762" font-size="21" font-weight="400">JSON Lines · 1 Гц</text>
+      <text x="680" y="796" font-size="21" font-weight="400">телеметрия → USB</text>
 
-      <text x="245" y="659" font-size="25">SHT31 · SDA 21 / SCL 22</text>
-      <text x="245" y="696" font-size="21" font-weight="400">0x44 · только телеметрия</text>
+      <text x="1230" y="552" font-size="28">GPIO 25 → LED / затвор MOSFET</text>
+      <text x="1230" y="584" font-size="20" font-weight="400">команда обогрева желоба</text>
+      <text x="1230" y="662" font-size="28">GPIO 26 → LED / затвор MOSFET</text>
+      <text x="1230" y="694" font-size="20" font-weight="400">команда обогрева трубы</text>
+      <text x="1230" y="742" font-size="19" fill="#e8590c">esp32dev_power: + 2 × INA219 → ток зоны в телеметрии</text>
+      <text x="1230" y="794" font-size="30">Raspberry Pi · hub.py</text>
+      <text x="1230" y="826" font-size="20" font-weight="400">USB → SQLite → панель, CSV, ретеншен 30 дней</text>
+      <text x="889" y="836" font-size="19" font-weight="400">USB</text>
 
-      <text x="245" y="782" font-size="25">Вода: GPIO 32 / 33</text>
-      <text x="245" y="820" font-size="25">Осадки: 27 · Сброс: 13</text>
+      <text x="344" y="915" font-size="23">Проверено · эмуляция и тесты, без железа</text>
+      <text x="305" y="978" font-size="27">Браузер · WebAssembly</text>
+      <text x="92" y="1014" font-size="20" font-weight="400" text-anchor="start">тот же controller.h → controller.wasm</text>
+      <text x="92" y="1042" font-size="20" font-weight="400" text-anchor="start">сценарии: талая вода, обрыв датчика,</text>
+      <text x="92" y="1070" font-size="20" font-weight="400" text-anchor="start">перегрев, ток после OFF, потеря связи</text>
+      <text x="92" y="1098" font-size="20" font-weight="400" text-anchor="start">панель, журнал событий, экспорт CSV</text>
 
-      <text x="680" y="642" font-size="70">ESP32</text>
-      <text x="680" y="704" font-size="32">автомат двух зон</text>
-      <text x="680" y="758" font-size="22" font-weight="400">JSON Lines · 1 Гц</text>
-      <text x="680" y="796" font-size="22" font-weight="400">телеметрия → USB</text>
+      <text x="786" y="978" font-size="27">Хостовые тесты C++</text>
+      <text x="586" y="1014" font-size="20" font-weight="400" text-anchor="start">гистерезис 3 / 4 °C, догрев 15 с</text>
+      <text x="586" y="1042" font-size="20" font-weight="400" text-anchor="start">защёлки перегрева и тока, каскад,</text>
+      <text x="586" y="1070" font-size="20" font-weight="400" text-anchor="start">переполнение millis(), ручной режим</text>
 
-      <text x="1230" y="548" font-size="34">LED · желоб · GPIO 25</text>
-      <text x="1230" y="586" font-size="21" font-weight="400">команда обогрева зоны 1</text>
+      <text x="1281" y="978" font-size="27">Тесты Python</text>
+      <text x="1052" y="1014" font-size="19" font-weight="400" text-anchor="start">валидация телеметрии, ретеншен SQLite,</text>
+      <text x="1052" y="1042" font-size="19" font-weight="400" text-anchor="start">HTTP API и CSV — 8 тестов;</text>
+      <text x="1052" y="1070" font-size="18" font-weight="400" text-anchor="start">ROS 2-мост: логика диагностики — 12 тестов</text>
 
-      <text x="1230" y="674" font-size="34">LED · труба · GPIO 26</text>
-      <text x="1230" y="712" font-size="21" font-weight="400">команда обогрева зоны 2</text>
-
-      <text x="1230" y="760" font-size="21" fill="#e8590c">на объекте: MOSFET / реле → греющий кабель</text>
-
-      <text x="1230" y="826" font-size="34">Raspberry Pi · hub.py</text>
-      <text x="1230" y="866" font-size="23" font-weight="400">SQLite → панель · CSV</text>
-      <text x="889" y="872" font-size="19" font-weight="400">USB</text>
-
-      <text x="800" y="1090" font-size="28" fill="#e8590c">Труба греется, пока работает обогрев желоба</text>
-      <text x="800" y="1130" font-size="26" fill="#e8590c">Труба недоступна (обрыв датчика · перегрев · ток после OFF) → желоб заблокирован</text>
+      <text x="800" y="1210" font-size="26" fill="#e8590c">Труба греется, пока работает обогрев желоба</text>
+      <text x="800" y="1246" font-size="25" fill="#e8590c">Труба недоступна (обрыв датчика · перегрев · ток после OFF · ручное отключение) → желоб заблокирован</text>
     </g>
   </g>
 </svg>
