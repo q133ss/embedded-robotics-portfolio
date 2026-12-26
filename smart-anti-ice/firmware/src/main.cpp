@@ -2,6 +2,9 @@
 #include <Adafruit_SHT31.h>
 #include <DallasTemperature.h>
 #include <OneWire.h>
+#ifdef ANTI_ICE_CURRENT_SENSE
+#include <Adafruit_INA219.h>
+#endif
 
 #include "controller.h"
 
@@ -34,6 +37,38 @@ Output outputs[2]{};
 uint32_t conversion_started = 0;
 uint32_t last_publish = 0;
 bool reset_was_down = false;
+
+#ifdef ANTI_ICE_CURRENT_SENSE
+// Power-stage build: one INA219 high-side sensor per zone.
+// Zone 0 is strapped to 0x40 (A0 = GND), zone 1 to 0x41 (A0 = VS+).
+Adafruit_INA219 current_sensors[] = {Adafruit_INA219(0x40), Adafruit_INA219(0x41)};
+bool current_sensor_present[2] = {false, false};
+float current_amps[2] = {NAN, NAN};
+bool output_was_on[2] = {false, false};
+uint32_t output_off_since[2] = {0, 0};
+constexpr float current_threshold_a = 0.08f;
+// Mechanical relays and MOSFET stages need time to actually stop conducting.
+constexpr uint32_t current_blanking_ms = 1500;
+
+void read_current(uint32_t now) {
+    for (unsigned zone = 0; zone < 2; ++zone) {
+        if (!current_sensor_present[zone]) {
+            readings[zone].current_with_output_off = false;
+            continue;
+        }
+        const bool on = outputs[zone].on;
+        if (on != output_was_on[zone]) {
+            output_was_on[zone] = on;
+            if (!on) output_off_since[zone] = now;
+        }
+        current_amps[zone] = current_sensors[zone].getCurrent_mA() / 1000.0f;
+        const bool measured = isfinite(current_amps[zone]);
+        readings[zone].current_with_output_off =
+            !on && measured && now - output_off_since[zone] >= current_blanking_ms &&
+            current_amps[zone] > current_threshold_a;
+    }
+}
+#endif
 
 void start_conversion() {
     for (auto& probe : probes) probe.requestTemperatures();
@@ -80,6 +115,12 @@ void publish(uint32_t now) {
         number_or_null(reading.valid ? reading.surface_centi_c / 100.0f : NAN);
         Serial.print(",\"cable_c\":");
         number_or_null(reading.valid ? reading.cable_centi_c / 100.0f : NAN);
+        Serial.print(",\"current_a\":");
+#ifdef ANTI_ICE_CURRENT_SENSE
+        number_or_null(current_amps[zone]);
+#else
+        Serial.print("null");
+#endif
         Serial.print('}');
     }
     Serial.println("]}");
@@ -97,6 +138,12 @@ void setup() {
     Serial.begin(115200);
     Wire.begin(21, 22);
     air_present = air.begin(0x44);
+#ifdef ANTI_ICE_CURRENT_SENSE
+    for (unsigned zone = 0; zone < 2; ++zone) {
+        current_sensor_present[zone] = current_sensors[zone].begin();
+        if (current_sensor_present[zone]) current_sensors[zone].setCalibration_32V_2A();
+    }
+#endif
 
     for (auto& probe : probes) {
         probe.begin();
@@ -118,6 +165,9 @@ void loop() {
     for (unsigned zone = 0; zone < 2; ++zone) {
         digitalWrite(leds[zone], outputs[zone].on ? HIGH : LOW);
     }
+#ifdef ANTI_ICE_CURRENT_SENSE
+    read_current(now);
+#endif
 
     if (now - last_publish >= publish_every_ms) {
         last_publish = now;
