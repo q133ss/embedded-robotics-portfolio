@@ -2,7 +2,11 @@
 
 > **English summary.** An anti-ice controller for a roof gutter and a downspout. An ESP32 runs a two-zone state machine and blocks gutter heating whenever the drain pipe is unavailable (probe failure, overheat, current while the output is off). A Raspberry Pi stores the telemetry received over USB in SQLite and serves a local dashboard. The same C++ controller is compiled to WebAssembly for the browser demo, tested on the host, and exposed to ROS 2 by a small bridge package. See the [portfolio README](../README.md) for the overview.
 
-*Здесь лежат [принципиальная логика состояний](#как-работает-автомат), [спецификация силового каскада](docs/power-stage.md) и [ROS 2-мост](docs/ros2.md). Схема системы — рисунок автора, будет добавлен в `docs/`.*
+![Структурная схема Smart Anti-Ice](docs/system-diagram.png)
+
+*Структурная схема системы (перерисована по ручному эскизу автора; исходник — [`docs/system-diagram.svg`](docs/system-diagram.svg)). Слева — объект и четыре датчика DS18B20, внизу — входы ESP32, команды обогрева и Raspberry Pi с хабом. Оранжевым отмечены греющие кабели и команды обогрева, пунктирной рамкой — входы, которые в автомате не участвуют или служат только для сброса.*
+
+Здесь же лежат [принципиальная логика состояний](#как-работает-автомат), [спецификация силового каскада](docs/power-stage.md) и [ROS 2-мост](docs/ros2.md).
 
 Контроллер антиобледенения кровельного желоба и водосточной трубы. ESP32 решает, когда включать зоны, и блокирует обогрев желоба, когда труба недоступна. Raspberry Pi собирает телеметрию по USB и сохраняет её в SQLite. Проект учебный: физического стенда нет, поэтому всё проверяется эмуляцией (тот же C++ в WebAssembly), хостовыми тестами и сборкой прошивки.
 
@@ -55,7 +59,7 @@ smart-anti-ice/
   demo/              index.html, app.js, controller-wasm.cpp, controller.wasm, build-wasm.sh
   deploy/            smart-anti-ice.service, 99-smart-anti-ice.rules, install.sh
   ros2/              smart_anti_ice_bridge/ (ament_python)
-  docs/              bench.md, power-stage.md, raspberry-pi.md, ros2.md, dashboard.png
+  docs/              system-diagram.svg/png, bench.md, power-stage.md, raspberry-pi.md, ros2.md, dashboard.png
   tests/             controller_test.cpp, test_hub.py
   requirements.txt   pyserial==3.5
 ```

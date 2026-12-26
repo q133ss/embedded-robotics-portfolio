@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1110" viewBox="0 0 1600 1110" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1110" fill="#ffffff"/>
+
+  <!-- header -->
+  <text x="60" y="58" font-size="38" font-weight="700" fill="#0f172a">Smart Anti-Ice</text>
+  <text x="60" y="90" font-size="19" fill="#64748b">Система управления обогревом желоба и водосточной трубы · учебный проект: прошивка, эмуляция и тесты, без физического стенда</text>
+  <line x1="60" y1="108" x2="1540" y2="108" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- ===================== object panel ===================== -->
+  <rect x="60" y="128" width="1480" height="342" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- wall -->
+  <rect x="110" y="176" width="58" height="258" fill="#e2e8f0" stroke="#334155" stroke-width="4"/>
+  <path d="M118 232 L160 190 M118 284 L160 242 M118 336 L160 294 M118 388 L160 346 M118 430 L152 396" stroke="#94a3b8" stroke-width="3" fill="none"/>
+  <!-- roof -->
+  <path d="M168 200 L535 280 L535 296 L168 220 Z" fill="#e2e8f0" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+  <!-- gutter -->
+  <path d="M200 322 L655 322 L655 380 L200 380 Z" fill="#ffffff" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M194 322 L661 322" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <!-- downspout -->
+  <path d="M596 380 L646 380 L646 448 L596 448 Z" fill="#ffffff" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+  <!-- heating cables: orange dashed -->
+  <path d="M222 348 H568" stroke="#ea580c" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round" fill="none"/>
+  <path d="M621 386 V440" stroke="#ea580c" stroke-width="5" stroke-dasharray="12 9" stroke-linecap="round" fill="none"/>
+
+  <!-- sensor badges -->
+  <g font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">
+    <line x1="278" y1="380" x2="278" y2="410" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="278" cy="380" r="15" fill="#2563eb"/><text x="278" y="385">16</text>
+
+    <line x1="438" y1="348" x2="438" y2="318" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="438" cy="348" r="15" fill="#2563eb"/><text x="438" y="353">17</text>
+
+    <line x1="584" y1="408" x2="558" y2="408" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="597" cy="408" r="15" fill="#2563eb"/><text x="597" y="413">18</text>
+
+    <line x1="636" y1="425" x2="668" y2="425" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="622" cy="425" r="15" fill="#2563eb"/><text x="622" y="430">19</text>
+  </g>
+  <g font-size="14" fill="#64748b">
+    <text x="430" y="309" text-anchor="middle">кабель желоба</text>
+    <text x="700" y="430" text-anchor="start">кабель трубы</text>
+  </g>
+
+  <!-- sensor list -->
+  <text x="790" y="180" font-size="28" font-weight="700" fill="#0f172a">Датчики DS18B20 ×4</text>
+  <g font-size="22" fill="#1e293b">
+    <text x="790" y="228"><tspan font-weight="700" fill="#2563eb">16</tspan> · поверхность желоба</text>
+    <text x="790" y="268"><tspan font-weight="700" fill="#2563eb">17</tspan> · кабель желоба (греющий)</text>
+    <text x="790" y="308"><tspan font-weight="700" fill="#2563eb">18</tspan> · поверхность трубы</text>
+    <text x="790" y="348"><tspan font-weight="700" fill="#2563eb">19</tspan> · кабель трубы (греющий)</text>
+  </g>
+  <g font-size="18" fill="#475569">
+    <text x="790" y="392">Одна шина OneWire на датчик: GPIO 16 · 17 · 18 · 19</text>
+    <text x="790" y="420">Кабели обогрева показаны оранжевым пунктиром</text>
+    <text x="790" y="448">Датчики измеряют поверхность и кабель каждой зоны</text>
+  </g>
+
+  <!-- ===================== inputs ===================== -->
+  <g>
+    <!-- DS18B20 -->
+    <rect x="60" y="500" width="420" height="132" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="82" y="538" font-size="22" font-weight="700" fill="#0f172a">DS18B20 ×4 → GPIO 16–19</text>
+    <text x="82" y="570" font-size="17" fill="#475569">поверхность и кабель желоба и трубы</text>
+    <text x="82" y="596" font-size="17" fill="#475569">4 отдельные шины OneWire</text>
+
+    <!-- SHT31 -->
+    <rect x="60" y="648" width="420" height="112" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="82" y="686" font-size="22" font-weight="700" fill="#0f172a">SHT31 → SDA 21 · SCL 22</text>
+    <text x="82" y="718" font-size="17" fill="#475569">I²C, адрес 0x44</text>
+    <text x="82" y="744" font-size="17" fill="#b45309">только телеметрия</text>
+
+    <!-- moisture switches -->
+    <rect x="60" y="776" width="420" height="112" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="82" y="814" font-size="22" font-weight="700" fill="#0f172a">Влага → GPIO 32 / 33</text>
+    <text x="82" y="846" font-size="17" fill="#475569">32 — желоб · 33 — труба</text>
+    <text x="82" y="872" font-size="17" fill="#475569">переключатели на GND (INPUT_PULLUP)</text>
+
+    <!-- service inputs -->
+    <rect x="60" y="904" width="420" height="72" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="82" y="936" font-size="18" font-weight="700" fill="#0f172a">Осадки GPIO 27 · Сброс GPIO 13</text>
+    <text x="82" y="960" font-size="16" fill="#64748b">осадки — только телеметрия; сброс — кнопка</text>
+  </g>
+
+  <!-- arrows inputs -> ESP32 -->
+  <g stroke="#475569" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <line x1="480" y1="566" x2="542" y2="566"/>
+    <line x1="480" y1="704" x2="542" y2="704"/>
+    <line x1="480" y1="832" x2="542" y2="832"/>
+    <line x1="480" y1="940" x2="542" y2="940"/>
+  </g>
+
+  <!-- ===================== ESP32 ===================== -->
+  <rect x="550" y="500" width="270" height="476" rx="16" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <g text-anchor="middle" fill="#ffffff">
+    <text x="685" y="648" font-size="40" font-weight="700">ESP32</text>
+    <text x="685" y="694" font-size="22">автомат двух зон</text>
+    <text x="685" y="734" font-size="18" fill="#cbd5e1">11 состояний</text>
+    <text x="685" y="774" font-size="18" fill="#cbd5e1">JSON Lines · 1 Гц</text>
+    <text x="685" y="806" font-size="18" fill="#cbd5e1">телеметрия → USB</text>
+  </g>
+  <line x1="580" y1="836" x2="790" y2="836" stroke="#475569" stroke-width="2"/>
+  <text x="685" y="866" text-anchor="middle" font-size="15" fill="#94a3b8">автономно, без Raspberry Pi</text>
+
+  <!-- arrows ESP32 -> outputs -->
+  <g stroke="#475569" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <line x1="820" y1="566" x2="892" y2="566"/>
+    <line x1="820" y1="714" x2="892" y2="714"/>
+    <line x1="820" y1="886" x2="892" y2="886"/>
+  </g>
+
+  <!-- ===================== outputs ===================== -->
+  <g>
+    <rect x="900" y="500" width="640" height="132" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="924" y="538" font-size="23" font-weight="700" fill="#0f172a">GPIO 25 → LED / затвор MOSFET</text>
+    <text x="924" y="572" font-size="19" fill="#9a3412">команда обогрева желоба</text>
+    <text x="924" y="600" font-size="16" fill="#64748b">стенд: светодиод · силовой каскад: ключ MOSFET</text>
+
+    <rect x="900" y="648" width="640" height="132" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="924" y="686" font-size="23" font-weight="700" fill="#0f172a">GPIO 26 → LED / затвор MOSFET</text>
+    <text x="924" y="720" font-size="19" fill="#9a3412">команда обогрева трубы</text>
+    <text x="924" y="748" font-size="16" fill="#64748b">стенд: светодиод · силовой каскад: ключ MOSFET</text>
+
+    <rect x="900" y="796" width="640" height="180" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="924" y="834" font-size="23" font-weight="700" fill="#0f172a">Raspberry Pi · hub.py</text>
+    <text x="924" y="866" font-size="18" fill="#1e3a8a">USB → SQLite → панель и CSV</text>
+    <text x="924" y="894" font-size="16" fill="#475569">ретеншен 30 дней · только чтение телеметрии</text>
+    <text x="924" y="922" font-size="16" fill="#475569">опционально: ROS 2-мост (/anti_ice/...)</text>
+    <text x="924" y="952" font-size="15" fill="#64748b">силовой каскад: + 2 × INA219 (0x40 / 0x41) — спецификация</text>
+  </g>
+
+  <!-- ===================== interlock rule ===================== -->
+  <rect x="60" y="1000" width="1480" height="86" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="800" y="1034" text-anchor="middle" font-size="22" font-weight="700" fill="#9a3412">Труба греется, пока работает обогрев желоба</text>
+  <text x="800" y="1066" text-anchor="middle" font-size="18" fill="#9a3412">Труба недоступна (обрыв датчика · перегрев · ток после OFF · ручное отключение) → желоб заблокирован</text>
+</svg>
