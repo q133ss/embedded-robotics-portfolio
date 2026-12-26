@@ -98,12 +98,12 @@ jobs:
 
       - name: Check that the committed artifact is up to date
         run: |
-          if ! git diff --quiet -- smart-anti-ice/demo/controller.wasm; then
+          # Compare blob contents, not filesystem mode: a freshly linked file is
+          # 0755 and `git diff` would flag the mode change even when bytes match.
+          built=$(git hash-object smart-anti-ice/demo/controller.wasm)
+          committed=$(git rev-parse HEAD:smart-anti-ice/demo/controller.wasm)
+          if [ "$built" != "$committed" ]; then
             echo "::error::demo/controller.wasm is out of date; run 'sh demo/build-wasm.sh' and commit the result"
-            git diff --stat -- smart-anti-ice/demo/controller.wasm
-            git show HEAD:smart-anti-ice/demo/controller.wasm > /tmp/orig.wasm
-            sha256sum /tmp/orig.wasm smart-anti-ice/demo/controller.wasm
-            /tmp/wasm-toolchain/wasm-ld --version
-            diff <(xxd /tmp/orig.wasm) <(xxd smart-anti-ice/demo/controller.wasm) | head -40 || true
             exit 1
           fi
+          echo "controller.wasm is up to date ($built)"
