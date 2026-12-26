@@ -121,9 +121,11 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           source install/local_setup.bash
           export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=3
-          ros2 launch amr_bringup amr.launch.py mode:=nav gui:=false rviz:=false > /tmp/ci-amr.log 2>&1 &
+          timeout --signal=INT --kill-after=15s 120s \
+            ros2 launch amr_bringup amr.launch.py mode:=nav gui:=false rviz:=false > /tmp/ci-amr.log 2>&1 &
           launch_pid=$!
-          trap 'kill -INT "$launch_pid" 2>/dev/null || true; wait "$launch_pid" || true' EXIT
+          # Signal launch on exit. The timeout and the job container bound cleanup.
+          trap 'kill -INT "$launch_pid" 2>/dev/null || true' EXIT
           if ! python3 tests/smoke.py --timeout 90; then
             cat /tmp/ci-amr.log
             exit 1
